@@ -5,7 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o FileGlass.zip
+      - run: unzip -o '*.zip'
+      - run: sed -i 's/Process.myUserHandle/android.os.Process.myUserHandle/' app/src/main/java/com/glass/files/MainActivity.java
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
